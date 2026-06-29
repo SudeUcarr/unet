@@ -1,0 +1,40 @@
+project:
+  name: lane_unet_colab
+  run_dir: /content/runs/baseline
+
+data:
+  processed_root: /content/tusimple_processed
+  image_size: [640, 360]
+  batch_size: 8
+  num_workers: 2
+  pin_memory: true
+  augment: true
+  augment_strength: strong
+
+model:
+  in_channels: 3
+  out_channels: 1
+  base_channels: 32
+  dropout: 0.1
+
+training:
+  epochs: 30
+  lr: 0.0003
+  weight_decay: 0.0005
+  seed: 42
+  threshold: 0.5
+  threshold_tuning:
+    enabled: true
+    values: [0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6]
+  scheduler:
+    type: reduce_on_plateau
+    factor: 0.5
+    patience: 3
+    min_lr: 0.000001
+  early_stopping:
+    enabled: true
+    patience: 5
+    min_delta: 0.001
+  amp: true
+  device: auto
+  save_every: 5

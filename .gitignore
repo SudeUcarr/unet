@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.idea/
+data/raw/
+data/processed/
+runs/
+outputs/
+lane_project_colab.zip
+lane_project_colab/
+notebook_extract/
+*.mp4
+*.avi
+*.mov
+*.mkv

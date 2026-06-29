@@ -1,0 +1,37 @@
+project:
+  name: lane_unet_smoke
+  run_dir: runs/smoke
+
+data:
+  processed_root: data/processed/smoke_tusimple
+  image_size: [96, 54]
+  batch_size: 2
+  num_workers: 0
+  pin_memory: true
+  augment: false
+  augment_strength: basic
+
+model:
+  in_channels: 3
+  out_channels: 1
+  base_channels: 8
+  dropout: 0.0
+
+training:
+  epochs: 1
+  lr: 0.001
+  weight_decay: 0.0001
+  seed: 42
+  threshold: 0.5
+  threshold_tuning:
+    enabled: false
+    values: [0.5]
+  scheduler:
+    type: cosine
+  early_stopping:
+    enabled: false
+    patience: 5
+    min_delta: 0.001
+  amp: false
+  device: auto
+  save_every: 1
